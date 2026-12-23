@@ -34,9 +34,18 @@ const logger = {
   },
 };
 
+function returnToMainMenu() {
+  if (localStorage.getItem('goldhenAutoReturn') === 'false') return;
+  // Navigate only after the exploit/payload completion callback fires.
+  setTimeout(function () {
+    window.location.replace("../index.html");
+  }, 1000);
+}
+
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) m.innerHTML = "GoldHEN v2.4b19.3 Loaded ...";
+  returnToMainMenu();
 }
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
@@ -48,6 +57,7 @@ function hostFail() {
 function hostAlready() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) m.innerHTML = "GoldHEN is Already Loaded ...";
+  returnToMainMenu();
 }
 
 window.onerror = function (message, source, line, column, error) {

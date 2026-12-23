@@ -60,8 +60,36 @@ if (!isPS4) {
 <hr>
 <br>
 <h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b19.3... Please Wait</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
+<section id="arabicControls" dir="rtl" style="margin-top:-405px;margin-bottom:320px;font-size:18px;">
+    <label style="display:inline-flex;align-items:center;gap:10px;cursor:pointer;">
+        <input id="autoReturnToggle" type="checkbox" checked style="width:20px;height:20px;">
+        الرجوع تلقائيًا بعد اكتمال تفعيل GoldHEN
+    </label>
+    <button id="infoButton" type="button" style="display:block;margin:18px auto 0;padding:9px 22px;border:0;border-radius:6px;background:#76202f;color:#fff;font:inherit;cursor:pointer;">معلومات الموقع</button>
+    <div id="infoPanel" hidden style="max-width:620px;margin:14px auto 0;padding:14px;border:1px solid #ffffff44;border-radius:8px;background:#080809bb;line-height:1.8;">
+        <div>إصدار GoldHEN: <strong>v2.4b19.3</strong></div>
+        <div>إصدارات PS4 المدعومة: <strong>5.05 و7.00 إلى 14.02</strong></div>
+        <div>الكاش: <strong id="cacheStatus">يتم التحقق...</strong></div>
+        <div>الرجوع التلقائي: <strong id="autoReturnStatus">مفعّل</strong></div>
+    </div>
+</section>
+<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;">@_Kameleonre_</a>SiSTRО Abc ...</h1>
 <script>
+const autoReturnToggle = document.getElementById('autoReturnToggle');
+const autoReturnStatus = document.getElementById('autoReturnStatus');
+const infoPanel = document.getElementById('infoPanel');
+const cacheStatus = document.getElementById('cacheStatus');
+const autoReturnEnabled = localStorage.getItem('goldhenAutoReturn') !== 'false';
+autoReturnToggle.checked = autoReturnEnabled;
+autoReturnStatus.textContent = autoReturnEnabled ? 'مفعّل' : 'متوقف';
+cacheStatus.textContent = window.applicationCache && window.applicationCache.status === 1 ? 'مثبّت' : 'غير مثبت أو يحتاج تحديثًا';
+autoReturnToggle.addEventListener('change', function () {
+    localStorage.setItem('goldhenAutoReturn', String(autoReturnToggle.checked));
+    autoReturnStatus.textContent = autoReturnToggle.checked ? 'مفعّل' : 'متوقف';
+});
+document.getElementById('infoButton').addEventListener('click', function () {
+    infoPanel.hidden = !infoPanel.hidden;
+});
 </script>
 </body>
 </html>

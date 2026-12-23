@@ -15,6 +15,8 @@ body {
     overflow: hidden;
     background-color: #080809;
     background-image:
+        linear-gradient(rgba(8, 8, 9, 0.42), rgba(8, 8, 9, 0.42)),
+        url("background.png"),
         linear-gradient(
             90deg,
             #080809 0%,
@@ -33,7 +35,8 @@ body {
             rgba(26, 4, 10, 0.03) 12.8%,
             rgba(8, 8, 9, 0) 15%
         );
-    background-position: center top;
+    background-position: center center, center center, center top;
+    background-size: cover, cover, auto;
     background-repeat: no-repeat;
     transform: translateZ(0);
     color: white;

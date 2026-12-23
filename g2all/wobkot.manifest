@@ -2,6 +2,7 @@ CACHE MANIFEST
 
 CACHE:
 GoldHEN.svg
+background.png
 style.css
 goldhen_2.4b19.3.bin
 index.html
@@ -15,3 +16,4 @@ wobkot\ps4\impl.js
 
 NETWORK:
 *
+# auto-return-after-goldhen-2026-12-23
